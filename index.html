@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <h1>My Kanban Board</h1>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<main class="board" id="board">
+
+  <section class="column" data-status="todo">
+    <div class="col-header">
+      <h2>To-Do</h2>
+      <button class="add-task" data-target="todo">+ Add</button>
+    </div>
+    <div class="task-list" aria-label="To-Do" data-status="todo"></div>
+  </section>
+
+  <section class="column" data-status="doing">
+    <div class="col-header">
+      <h2>Doing</h2>
+      <button class="add-task" data-target="doing">+ Add</button>
+    </div>
+    <div class="task-list" aria-label="Doing" data-status="doing"></div>
+  </section>
+
+  <section class="column" data-status="done">
+    <div class="col-header">
+      <h2>Done</h2>
+      <button class="add-task" data-target="done">+ Add</button>
+    </div>
+    <div class="task-list" aria-label="Done" data-status="done"></div>
+  </section>
+
+</main>
+
+<template id="task-template">
+<article class="task" draggable="true">
+  <div class="task-body">
+    <p class="task-title"></p>
+  </div>
+  <div class="task-controls">
+    <button class="edit-task" title="Edit">✎</button>
+    <button class="delete-task" title="Delete">🗑</button>
+  </div>
+</article>
+</template>
+
+<!-- Modal -->
+<dialog id="task-dialog">
+  <form method="dialog">
+    <label>
+      Task
+      <input id="task-input" type="text" maxlength="200" required />
+    </label>
+    <menu>
+      <button id="cancel-btn">Cancel</button>
+      <button id="save-btn">Save</button>
+    </menu>
+  </form>
+</dialog>
+
+<script src="functional.js" defer></script>
+</body>
+</html>
